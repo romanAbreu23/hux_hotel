@@ -1,4 +1,4 @@
-import { Plane, Phone, Mail, MapPin, Clock, Facebook, Instagram } from 'lucide-react';
+import { Plane, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 const quickLinksHotel = [
