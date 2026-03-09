@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight} from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useSwipe } from '@/hooks/useSwipe';
 import { galleryImages } from '@/data/content';
 import { Button } from '@/components/ui/button';
 
@@ -47,6 +48,14 @@ export default function Gallery() {
     setLightboxIndex(prevIndex);
     setLightboxImage(filteredImages[prevIndex]);
   };
+
+  const { touchHandlers, mouseHandlers } = useSwipe(
+    {
+      onSwipeLeft: nextImage,
+      onSwipeRight: prevImage,
+    },
+    { threshold: 30 }
+  );
 
   return (
     <section id="galeria" className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white">
@@ -156,30 +165,35 @@ export default function Gallery() {
               e.stopPropagation();
               prevImage();
             }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 lg:w-12 lg:h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors z-50"
           >
-            <ChevronLeft className="w-6 h-6 text-white" />
+            <ChevronLeft className="w-4 h-4 lg:w-6 lg:h-6 text-white" />
           </button>
           <button
             onClick={(e) => {
               e.stopPropagation();
               nextImage();
             }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 lg:w-12 lg:h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors z-50"
           >
-            <ChevronRight className="w-6 h-6 text-white" />
+            <ChevronRight className="w-4 h-4 lg:w-6 lg:h-6 text-white" />
           </button>
 
           {/* Image */}
           <div
-            className="max-w-5xl max-h-[80vh] px-16"
-            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl max-h-[80vh] px-6 sm:px-10 md:px-16 cursor-grab active:cursor-grabbing select-none z-40"
+            onClick={(e) =>{ e.stopPropagation();
+            }}
+            {...touchHandlers}
+            {...mouseHandlers}
           >
             <img
               src={lightboxImage.src}
               alt={language === 'es' ? lightboxImage.alt : lightboxImage.altEn}
-              className="max-w-full max-h-[80vh] object-contain rounded-lg"
+              className="max-w-full max-h-[80vh] object-contain rounded-lg pointer-events-none select-none"
+              draggable={false}
             />
+            {/* Swipe hint for mobile */}
             <div className="text-center mt-4">
               <p className="text-white font-medium">
                 {language === 'es' ? lightboxImage.alt : lightboxImage.altEn}

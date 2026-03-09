@@ -1,17 +1,28 @@
-import { Plane, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Plane, 
+  Phone, 
+  Mail,
+  MapPin, 
+  Clock,
+  Home,
+  BedDouble,
+  Utensils,
+  Users, 
+  BookImage,
+  MessageCircle 
+} from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 const quickLinksHotel = [
-  { key: 'nav.home', href: '#inicio' },
-  { key: 'nav.location', href: '#ubicacion' },
-  { key: 'nav.gallery', href: '#galeria' },
-  { key: 'nav.contact', href: '#contacto' },
+  { key: 'nav.home', href: '#inicio', icon: <Home className='w-4 h-4' /> },
+  { key: 'nav.location', href: '#ubicacion', icon: <MapPin className='w-4 h-4' /> },
+  { key: 'nav.gallery', href: '#galeria', icon: <BookImage className='w-4 h-4' /> },
+  { key: 'nav.contact', href: '#contacto', icon: <MessageCircle className='w-4 h-4' /> },
 ];
 
 const quickLinksService = [
-  { key: 'nav.rooms', href: '#habitaciones' },
-  { key: 'nav.terrace', href: '#terraza' },
-  { key: 'nav.meetings', href: '#sala-juntas' },
+  { key: 'nav.rooms', href: '#habitaciones', icon: <BedDouble className='w-4 h-4' /> },
+  { key: 'nav.terrace', href: '#terraza', icon: <Utensils className='w-4 h-4' /> },
+  { key: 'nav.meetings', href: '#sala-juntas', icon: <Users className='w-4 h-4' /> },
 ];
 
 export default function Footer() {
@@ -67,8 +78,9 @@ export default function Footer() {
                       e.preventDefault();
                       scrollToSection(link.href);
                     }}
-                    className="text-white/70 hover:text-[#F49220] transition-colors text-sm"
+                    className="text-white/70 hover:text-[#F49220] transition-colors text-sm flex items-center justify-start gap-2"
                   >
+                    {link.icon}
                     {t(link.key)}
                   </a>
                 </li>
@@ -88,8 +100,9 @@ export default function Footer() {
                       e.preventDefault();
                       scrollToSection(link.href);
                     }}
-                    className="text-white/70 hover:text-[#F49220] transition-colors text-sm"
+                    className="text-white/70 hover:text-[#F49220] transition-colors text-sm flex items-center justify-start gap-2"
                   >
+                    {link.icon}
                     {t(link.key)}
                   </a>
                 </li>

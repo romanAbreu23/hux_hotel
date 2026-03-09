@@ -174,11 +174,11 @@ export const services: Service[] = [
   { id: '5', text: 'Traslado al aeropuerto', textEn: 'Airport shuttle', icon: 'plane' },
   { id: '6', text: 'Área común con WiFi', textEn: 'Common area with WiFi', icon: 'wifi' },
   { id: '7', text: 'Habitaciones accesibles (planta baja)', textEn: 'Accessible rooms (ground floor)', icon: 'wheelchair' },
-  { id: '8', text: 'Propiedad libre de humo', textEn: 'Smoke-free property', icon: 'ban' }
+  { id: '8', text: 'Propiedad libre de humo', textEn: 'Smoke-free property', icon: 'cigaretteOff' }
 ];
 
 export const distances: Distance[] = [
-  { id: '1', name: 'Aeropuerto Internacional HUX', nameEn: 'HUX International Airport', distance: '500m (5 min caminando)' },
+  { id: '1', name: 'Aeropuerto Internacional HUX', nameEn: 'HUX International Airport', distance: '500 m' },
   { id: '2', name: 'Playa Chahue', nameEn: 'Chahue Beach', distance: '16.5 km' },
   { id: '3', name: 'Playa Santa Cruz', nameEn: 'Santa Cruz Beach', distance: '17 km' },
   { id: '4', name: 'Playa Tangolunda', nameEn: 'Tangolunda Beach', distance: '20 km' },
@@ -289,7 +289,8 @@ export const translations = {
       },
       menuButton: 'Ver menú completo',
       menuNote: 'Menú variado con opciones locales e internacionales',
-      comingSoon: 'Próximamente'
+      comingSoon: 'Próximamente',
+      menuText: 'Consulta nuestro menú directamente en la terraza o por WhatsApp',
     },
     meetings: {
       label: 'Negocios',
@@ -422,7 +423,8 @@ export const translations = {
       },
       menuButton: 'View full menu',
       menuNote: 'Varied menu with local and international options',
-      comingSoon: 'Coming soon'
+      comingSoon: 'Coming soon',
+      menuText: 'Check our menu directly on the terrace or by WhatsApp',
     },
     meetings: {
       label: 'Business',

@@ -95,11 +95,6 @@ export default function Terrace() {
                   />
                 ))}
               </div>
-
-              {/* Swipe hint for mobile */}
-              <div className="absolute top-3 right-3 bg-black/50 text-white text-xs px-2 py-1 rounded-full sm:hidden">
-                ← Desliza →
-              </div>
             </div>
 
             {/* Decorative Element */}
@@ -184,7 +179,7 @@ export default function Terrace() {
             </div>
             <p className="text-gray-600 mb-2 text-sm sm:text-base">{t('terrace.comingSoon')}</p>
             <p className="text-xs sm:text-sm text-gray-500">
-              Consulta nuestro menú directamente en la terraza o por WhatsApp
+              {t('terrace.menuText')}
             </p>
           </div>
         </DialogContent>

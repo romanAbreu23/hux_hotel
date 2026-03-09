@@ -1,17 +1,35 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu,
+  X,
+  Home,
+  BedDouble,
+  Utensils,
+  Users, 
+  MapPin,
+  BookImage,
+  MessageCircle
+} from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useHeaderScroll } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
 
-const navItems = [
-  { key: 'nav.home', href: '#inicio' },
-  { key: 'nav.rooms', href: '#habitaciones' },
-  { key: 'nav.terrace', href: '#terraza' },
-  { key: 'nav.meetings', href: '#sala-juntas' },
-  { key: 'nav.location', href: '#ubicacion' },
-  { key: 'nav.gallery', href: '#galeria' },
-  { key: 'nav.contact', href: '#contacto' },
+const navItemsDesktop = [
+  { key: 'nav.rooms', href: '#habitaciones', icon: <BedDouble className='w-6 h-6' /> },
+  { key: 'nav.terrace', href: '#terraza', icon: <Utensils className='w-6 h-6' /> },
+  { key: 'nav.meetings', href: '#sala-juntas', icon: <Users className='w-6 h-6' /> },
+  { key: 'nav.location', href: '#ubicacion', icon: <MapPin className='w-6 h-6' /> },
+  { key: 'nav.gallery', href: '#galeria', icon: <BookImage className='w-6 h-6' /> },
+  { key: 'nav.contact', href: '#contacto', icon: <MessageCircle className='w-6 h-6' /> },
+];
+
+const navItemsMobile = [
+  { key: 'nav.home', href: '#inicio', icon: <Home className='w-6 h-6' /> },
+  { key: 'nav.rooms', href: '#habitaciones', icon: <BedDouble className='w-6 h-6' /> },
+  { key: 'nav.terrace', href: '#terraza', icon: <Utensils className='w-6 h-6' /> },
+  { key: 'nav.meetings', href: '#sala-juntas', icon: <Users className='w-6 h-6' /> },
+  { key: 'nav.location', href: '#ubicacion', icon: <MapPin className='w-6 h-6' /> },
+  { key: 'nav.gallery', href: '#galeria', icon: <BookImage className='w-6 h-6' /> },
+  { key: 'nav.contact', href: '#contacto', icon: <MessageCircle className='w-6 h-6' /> },
 ];
 
 export default function Header() {
@@ -81,7 +99,7 @@ export default function Header() {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">
-              {navItems.map((item) => (
+              {navItemsDesktop.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -216,7 +234,7 @@ export default function Header() {
             
             {/* Links de navegación */}
             <nav className="flex flex-col items-center justify-center p-4 gap-1 bg-white flex-1 overflow-y-auto">
-              {navItems.map((item) => (
+              {navItemsMobile.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -224,8 +242,10 @@ export default function Header() {
                     e.preventDefault();
                     scrollToSection(item.href);
                   }}
-                  className="px-4 py-3 text-[#1B1464] font-medium rounded-lg hover:bg-[#1B1464]/10 transition-colors"
+                  className="px-4 py-3 text-[#1B1464] font-medium rounded-lg hover:bg-[#1B1464]/10 transition-colors flex items-center justify-center gap-2"
                 >
+                  
+                  {item.icon}
                   {t(item.key)}
                 </a>
               ))}

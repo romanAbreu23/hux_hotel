@@ -31,7 +31,7 @@ export function useSwipe(
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     if (!touchStart.current || !isDragging) return;
-    if (preventDefault) {
+    if (preventDefault && e.cancelable) {
       // Only prevent default for horizontal swipes
       const diffX = touchStart.current.x - e.touches[0].clientX;
       const diffY = touchStart.current.y - e.touches[0].clientY;

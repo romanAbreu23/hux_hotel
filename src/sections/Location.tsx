@@ -1,36 +1,31 @@
-import { MapPin, Navigation, Clock, Ban, Check } from 'lucide-react';
+import { MapPin, 
+  Navigation, 
+  Clock, 
+  Ban, 
+  MoveDown, 
+  Check,
+  Wifi,
+  Sparkles,
+  ArrowRightLeft,
+  Smile,
+  CigaretteOff
+} from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { services, distances } from '@/data/content';
 
 const serviceIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   'clock': Clock,
-  'wifi': () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
-    </svg>
-  ),
-  'car': () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-    </svg>
-  ),
-  'sparkles': () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-    </svg>
-  ),
+  'wifi': Wifi,
+  'car': ArrowRightLeft,
+  'sparkles': Sparkles,
   'plane': () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-5 h-5 text-[#11569C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
     </svg>
   ),
-  'wheelchair': () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  ),
-  'ban': Ban,
+  'wheelchair': Smile,
+  'cigaretteOff': CigaretteOff,
 };
 
 export default function Location() {
@@ -144,7 +139,7 @@ export default function Location() {
                       className="flex items-center gap-3 p-3 bg-white rounded-xl border border-gray-100 shadow-sm"
                     >
                       <div className="w-8 h-8 bg-[#29ABE2]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-4 h-4 text-[#11569C]" />
+                        <Icon className="w-5 h-5 text-[#11569C]" />
                       </div>
                       <span className="text-sm text-gray-600">
                         {language === 'es' ? service.text : service.textEn}
@@ -170,9 +165,7 @@ export default function Location() {
                   {t('location.pets')}
                 </li>
                 <li className="flex items-center gap-3 text-sm text-gray-700">
-                  <svg className="w-5 h-5 text-[#F49220] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
+                  <MoveDown className="w-5 h-5 text-[#F49220] flex-shrink-0" />
                   {t('location.stairs')}
                 </li>
               </ul>
