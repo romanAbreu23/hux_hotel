@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Plane } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useHeaderScroll } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
