@@ -33,7 +33,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hotel/hero.jpg"
+          src="/images/hotel/area-comun.jpg"
           alt="Hotel Aeropuerto Express"
           className="w-full h-full object-cover"
         />

@@ -39,7 +39,7 @@ export default function Features() {
             return (
               <div
                 key={feature.id}
-                className={`group bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 lg:p-8 border border-gray-100 hover:border-[#29ABE2]/30 transition-all duration-500 hover:shadow-xl hover:-translate-y-2 ${
+                className={`flex flex-col items-center lg:items-start group bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 lg:p-8 border border-gray-100 hover:border-[#29ABE2]/30 transition-all duration-500 hover:shadow-xl hover:-translate-y-2 ${
                   isVisible
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 translate-y-8'

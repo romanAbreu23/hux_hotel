@@ -58,12 +58,12 @@ export default function Header() {
               }}
               className="flex items-center gap-2 group"
             >
-              <div className={`p-2 rounded-lg transition-colors ${
-                isScrolled ? 'bg-[#1B1464]' : 'bg-white/20 backdrop-blur-sm'
-              }`}>
-                <Plane className={`w-5 h-5 transition-colors ${
-                  isScrolled ? 'text-[#F49220]' : 'text-white'
-                }`} />
+              <div>
+                <img
+                  src="/images/hotel/logo.png"
+                  alt="Hotel Aeropuerto Express"
+                  className="w-14 h-6"
+                />
               </div>
               <div className="flex flex-col">
                 <span className={`font-bold text-lg leading-tight transition-colors ${
@@ -188,11 +188,12 @@ export default function Header() {
               }}
               className="flex items-center gap-2 group"
             >
-              <div className={`p-2 rounded-lg transition-colors ${
-                isScrolled ? 'bg-[#1B1464]' : 'bg-white/20 backdrop-blur-sm'
-              }`}>
-                <Plane className={`w-5 h-5 transition-colors text-[#F49220] 
-                }`} />
+              <div>
+                <img
+                  src="/images/hotel/logo.png"
+                  alt="Hotel Aeropuerto Express"
+                  className="w-14 h-6"
+                />
               </div>
               <div className="flex flex-col">
                 <span className={`font-bold text-lg leading-tight transition-colors text-[#1B1464]
