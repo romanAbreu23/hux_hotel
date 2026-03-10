@@ -42,13 +42,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-[#F49220] rounded-lg">
-                <Plane className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <span className="font-bold text-xl">Aeropuerto</span>
-                <span className="block text-[#29ABE2] text-sm">Express</span>
+            <div className="flex items-center mb-4">
+              <div className="p-2 bg-gray-100 rounded-xl">
+              <img
+                  src="/images/hotel/logo.png"
+                  alt="Hotel Aeropuerto Express"
+                  className="w-[200px] h-auto"
+                />
               </div>
             </div>
             <p className="text-white/70 text-sm mb-4">
@@ -68,7 +68,7 @@ export default function Footer() {
 
           {/* Quick Links Hotel */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">{t('footer.quickLinks')}</h3>
+            <h3 className="font-semibold text-lg mb-4">{t('footer.hotelLinks')}</h3>
             <ul className="space-y-2">
               {quickLinksHotel.map((link) => (
                 <li key={link.href}>
@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* Quick Links Services */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">{t('footer.quickLinks')}</h3>
+            <h3 className="font-semibold text-lg mb-4">{t('footer.servicesLinks')}</h3>
             <ul className="space-y-2">
               {quickLinksService.map((link) => (
                 <li key={link.href}>

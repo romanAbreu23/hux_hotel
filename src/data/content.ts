@@ -360,7 +360,8 @@ export const translations = {
     },
     footer: {
       slogan: 'Tu punto de partida perfecto en Huatulco',
-      quickLinks: 'Enlaces rápidos',
+      hotelLinks: 'Hotel',
+      servicesLinks: 'Servicios',
       contact: 'Contacto',
       rights: 'Todos los derechos reservados',
       reception: 'Recepción 24/7',
@@ -494,7 +495,8 @@ export const translations = {
     },
     footer: {
       slogan: 'Your perfect starting point in Huatulco',
-      quickLinks: 'Quick links',
+      hotelLinks: 'Hotel',
+      servicesLinks: 'Services',
       contact: 'Contact',
       rights: 'All rights reserved',
       reception: '24/7 Reception',
