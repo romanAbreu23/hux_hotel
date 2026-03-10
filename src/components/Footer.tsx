@@ -1,4 +1,4 @@
-import { Plane, 
+import {
   Phone, 
   Mail,
   MapPin, 
